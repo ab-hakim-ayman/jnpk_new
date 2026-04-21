@@ -1,0 +1,49 @@
+repos:
+  # Check for files that should not be committed
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-xml
+      - id: check-yaml
+
+  # Lint TypeScript files
+  - repo: https://github.com/typescript-eslint/typescript-eslint
+    rev: v7.0.0
+    hooks:
+      - id: typescript-eslint
+
+  # Lint JavaScript/TypeScript
+  - repo: https://github.com/eslint/eslint
+    rev: v8.56.0
+    hooks:
+      - id: eslint
+        files: \.[jt]sx?$
+        types: [file]
+        entry: eslint .
+
+  # Format code with Prettier
+  - repo: https://github.com/prettier/prettier
+    rev: v3.2.5
+    hooks:
+      - id: prettier
+        files: \.[jt]sx?$
+        types: [file]
+        entry: prettier --write
+
+  # Run TypeScript compiler check
+  - repo: local
+    hooks:
+      - id: type-check
+        name: TypeScript type check
+        entry: npx tsc --noEmit
+        language: system
+        files: \.[jt]sx?$
+        types: [file]
+        pass_filenames: false

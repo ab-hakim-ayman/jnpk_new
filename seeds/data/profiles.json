@@ -1,0 +1,72 @@
+[
+  {
+    "userUuid": "admin-uuid-001",
+    "firstName": "Mohammad",
+    "lastName": "Abdul Hakim",
+    "bio": "System administrator account",
+    "country": "Bangladesh",
+    "city": "Dhaka",
+    "visibility": "Private",
+    "isVerified": true
+  },
+  {
+    "userUuid": "mod-uuid-001",
+    "firstName": "Jan",
+    "lastName": "Doe",
+    "bio": "Moderator of the platform",
+    "country": "Bangladesh",
+    "city": "Chittagong",
+    "visibility": "Public",
+    "isVerified": true
+  },
+  {
+    "userUuid": "user-uuid-001",
+    "firstName": "John",
+    "lastName": "Doe",
+    "bio": "Full stack developer",
+    "country": "Bangladesh",
+    "city": "Dhaka",
+    "visibility": "Public",
+    "isVerified": false
+  },
+  {
+    "userUuid": "user-uuid-002",
+    "firstName": "Jane",
+    "lastName": "Doe",
+    "bio": "UI/UX Designer",
+    "country": "Bangladesh",
+    "city": "Chittagong",
+    "visibility": "Public",
+    "isVerified": true
+  },
+  {
+    "userUuid": "user-uuid-003",
+    "firstName": "Micheal",
+    "lastName": "Smith",
+    "bio": "Backend developer",
+    "country": "Bangladesh",
+    "city": "Sylhet",
+    "visibility": "Public",
+    "isVerified": false
+  },
+  {
+    "userUuid": "user-uuid-004",
+    "firstName": "Sarah",
+    "lastName": "Wilson",
+    "bio": "DevOps engineer",
+    "country": "Bangladesh",
+    "city": "Khulna",
+    "visibility": "Public",
+    "isVerified": true
+  },
+  {
+    "userUuid": "user-uuid-005",
+    "firstName": "Alex",
+    "lastName": "Johnson",
+    "bio": "Mobile app developer",
+    "country": "Bangladesh",
+    "city": "Rajshahi",
+    "visibility": "Public",
+    "isVerified": false
+  }
+]

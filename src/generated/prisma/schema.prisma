@@ -1,0 +1,158 @@
+generator client {
+  provider      = "prisma-client-js"
+  output        = "../src/generated/prisma"
+  binaryTargets = ["native", "debian-openssl-3.0.x", "debian-openssl-1.1.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String    @id @default(uuid())
+  uuid                String    @unique @default(uuid())
+  username            String    @unique @db.VarChar(100)
+  email               String    @unique @db.VarChar(150)
+  secondaryEmail      String?   @map("secondary_email") @db.VarChar(150)
+  phone               String?   @unique @db.VarChar(20)
+  passwordHash        String    @map("password_hash") @db.VarChar(255)
+  role                String    @default("User") @map("role") @db.VarChar(50)
+  status              String    @default("Active") @map("status") @db.VarChar(50)
+  isEmailVerified     Boolean   @default(false) @map("is_email_verified")
+  isPhoneVerified     Boolean   @default(false) @map("is_phone_verified")
+  emailVerifiedAt     DateTime? @map("email_verified_at")
+  phoneVerifiedAt     DateTime? @map("phone_verified_at")
+  failedLoginAttempts Int       @default(0) @map("failed_login_attempts")
+  lockedUntil         DateTime? @map("locked_until")
+  isStaff             Boolean   @default(false) @map("is_staff")
+  isActive            Boolean   @default(true) @map("is_active")
+
+  profile  Profile?
+  sessions Session[]
+  otps     OTP[]
+  mfas     MFA[]
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@map("users")
+}
+
+model Profile {
+  id               String    @id @default(uuid())
+  userId           String    @unique @map("user_id")
+  firstName        String?   @map("first_name") @db.VarChar(100)
+  lastName         String?   @map("last_name") @db.VarChar(100)
+  bio              String?   @db.VarChar(255)
+  avatar           String?   @db.VarChar(255)
+  cover            String?   @db.VarChar(255)
+  gender           String?   @db.VarChar(20)
+  dateOfBirth      DateTime? @map("date_of_birth")
+  country          String?   @db.VarChar(100)
+  city             String?   @db.VarChar(100)
+  postalCode       String?   @map("postal_code") @db.VarChar(20)
+  address          String?   @db.VarChar(255)
+  occupation       String?   @db.VarChar(100)
+  education        String?   @db.VarChar(100)
+  company          String?   @db.VarChar(100)
+  website          String?   @db.VarChar(255)
+  socialLinksJSON  Json      @default("{}") @map("social_links_json")
+  visibility       String    @default("Public") @map("visibility") @db.VarChar(50)
+  isVerified       Boolean   @default(false) @map("is_verified")
+  verificationNote String?   @map("verification_note") @db.VarChar(255)
+  adminNotes       String?   @map("admin_notes") @db.Text
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@map("profiles")
+}
+
+model Session {
+  id           String    @id @default(uuid())
+  userId       String    @map("user_id")
+  refreshToken String    @map("refresh_token") @db.VarChar(500)
+  ipAddress    String?   @map("ip_address") @db.VarChar(50)
+  deviceType   String?   @map("device_type") @db.VarChar(50)
+  userAgent    String?   @map("user_agent") @db.VarChar(255)
+  geoLocation  String?   @map("geo_location") @db.VarChar(255)
+  isActive     Boolean   @default(true) @map("is_active")
+  isRevoked    Boolean   @default(false) @map("is_revoked")
+  revokedAt    DateTime? @map("revoked_at")
+  expiresAt    DateTime? @map("expires_at")
+  loginAt      DateTime? @map("login_at")
+  logoutAt     DateTime? @map("logout_at")
+  lastActiveAt DateTime? @map("last_active_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  // ✅ FIXED: Added index on userId for better query performance
+  @@index([userId])
+  @@map("sessions")
+}
+
+model OTP {
+  id           String    @id @default(uuid())
+  userId       String    @map("user_id")
+  otpType      String    @map("otp_type") @db.VarChar(50)
+  otpCode      String    @map("otp_code") @db.VarChar(10)
+  otpExpiresAt DateTime? @map("otp_expires_at")
+  isOtpUsed    Boolean   @default(false) @map("is_otp_used")
+  otpUsedAt    DateTime? @map("otp_used_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  // ✅ FIXED: Added index on userId for better query performance
+  @@index([userId])
+  @@map("otps")
+}
+
+model MFA {
+  id                String @id @default(uuid())
+  userId            String @map("user_id")
+  factorType        String @map("factor_type") @db.VarChar(50)
+  secret            String @db.VarChar(255)
+  recoveryCodesJSON Json   @default("[]") @map("recovery_codes_json")
+
+  // 🔐 Security & Tracking Fields
+  attempts       Int       @default(0) @map("attempts")
+  lastUsedAt     DateTime? @map("last_used_at")
+  lastVerifiedAt DateTime? @map("last_verified_at")
+
+  // ⏰ Status & Timing Fields
+  isEnabled Boolean   @default(false) @map("is_enabled")
+  enabledAt DateTime? @map("enabled_at")
+  expiresAt DateTime? @map("expires_at") // 🔴 গুরুত্বপূর্ণ
+
+  // 📊 Analytics Fields
+  backupCodesUsedCount Int @default(0) @map("backup_codes_used_count")
+  verificationCount    Int @default(0) @map("verification_count") // কতবার সফল ভেরিফিকেশন হয়েছে
+
+  // 🔄 Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // 📅 Timestamps
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  // 📇 Indexes for Performance
+  @@index([userId])
+  @@index([isEnabled])
+  @@index([expiresAt]) // 🔴 এক্সপায়ার্ড রেকর্ড ক্লিনআপের জন্য
+  @@index([deletedAt])
+  @@map("mfas")
+}

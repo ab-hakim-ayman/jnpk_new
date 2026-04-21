@@ -19,7 +19,24 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@/lib/*": ["./src/features/shared/lib/*"],
+      "@/lib/api/*": ["./src/features/shared/lib/api/*"],
+      "@/lib/rbac/*": ["./src/features/shared/lib/rbac/*"],
+      "@/lib/transformers/*": ["./src/features/shared/lib/transformers/*"],
+      "@/components/*": ["./src/features/shared/components/*"],
+      "@/hooks/*": ["./src/features/shared/hooks/*"],
+      "@/hooks/useAuth": ["./src/features/auth/hooks/useAuth"],
+      "@/hooks/useUser": ["./src/features/user/hooks/useUser"],
+      "@/hooks/useProfile": ["./src/features/profile/hooks/useProfile"],
+      "@/services/*": ["./src/features/*/services"],
+      "@/models/*": ["./src/features/shared/models/*"],
+      "@/store/*": ["./src/features/shared/store/*"],
+      "@/store/Provider": ["./src/features/shared/store/Provider"],
+      "@/types/*": ["./src/features/shared/types/*"],
+      "@/utils/*": ["./src/features/shared/utils/*"],
+      "@/i18n/*": ["./src/features/shared/i18n/*"],
+      "@/messages/*": ["./src/features/shared/messages/*"]
     }
   },
   "include": [

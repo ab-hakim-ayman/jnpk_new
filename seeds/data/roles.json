@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Admin",
+    "description": "Full system access"
+  },
+  {
+    "name": "Moderator",
+    "description": "Content moderation access"
+  },
+  {
+    "name": "User",
+    "description": "Regular user access"
+  }
+]

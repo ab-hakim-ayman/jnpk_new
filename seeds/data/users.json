@@ -1,0 +1,121 @@
+[
+  {
+    "uuid": "admin-uuid-001",
+    "username": "admin",
+    "email": "admin@gmail.com",
+    "role": "Admin",
+    "isStaff": true,
+    "isEmailVerified": true,
+    "profile": {
+      "firstName": "System",
+      "lastName": "Administrator",
+      "bio": "System administrator account",
+      "country": "Bangladesh",
+      "city": "Dhaka",
+      "visibility": "Private",
+      "isVerified": true
+    }
+  },
+  {
+    "uuid": "mod-uuid-001",
+    "username": "moderator",
+    "email": "moderator@gmail.com",
+    "role": "Moderator",
+    "isStaff": false,
+    "isEmailVerified": true,
+    "profile": {
+      "firstName": "John",
+      "lastName": "Moderator",
+      "bio": "Moderator of the platform",
+      "country": "Bangladesh",
+      "city": "Chittagong",
+      "visibility": "Public",
+      "isVerified": true
+    }
+  },
+  {
+    "uuid": "user-uuid-001",
+    "username": "johndoe",
+    "email": "johndoe@gmail.com",
+    "role": "User",
+    "isStaff": false,
+    "isEmailVerified": false,
+    "profile": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "bio": "Full stack developer",
+      "country": "Bangladesh",
+      "city": "Dhaka",
+      "visibility": "Public",
+      "isVerified": false
+    }
+  },
+  {
+    "uuid": "user-uuid-002",
+    "username": "janedoe",
+    "email": "janedoe@gmail.com",
+    "role": "User",
+    "isStaff": false,
+    "isEmailVerified": true,
+    "profile": {
+      "firstName": "Jane",
+      "lastName": "Doe",
+      "bio": "UI/UX Designer",
+      "country": "Bangladesh",
+      "city": "Chittagong",
+      "visibility": "Public",
+      "isVerified": true
+    }
+  },
+  {
+    "uuid": "user-uuid-003",
+    "username": "micheal",
+    "email": "micheal@gmail.com",
+    "role": "User",
+    "isStaff": false,
+    "isEmailVerified": false,
+    "profile": {
+      "firstName": "Micheal",
+      "lastName": "Smith",
+      "bio": "Backend developer",
+      "country": "Bangladesh",
+      "city": "Sylhet",
+      "visibility": "Public",
+      "isVerified": false
+    }
+  },
+  {
+    "uuid": "user-uuid-004",
+    "username": "sarah",
+    "email": "sarah@gmail.com",
+    "role": "User",
+    "isStaff": false,
+    "isEmailVerified": true,
+    "profile": {
+      "firstName": "Sarah",
+      "lastName": "Wilson",
+      "bio": "DevOps engineer",
+      "country": "Bangladesh",
+      "city": "Khulna",
+      "visibility": "Public",
+      "isVerified": true
+    }
+  },
+  {
+    "uuid": "user-uuid-005",
+    "username": "alex",
+    "email": "alex@gmail.com",
+    "role": "User",
+    "isStaff": false,
+    "isEmailVerified": true,
+    "profile": {
+      "firstName": "Alex",
+      "lastName": "Johnson",
+      "bio": "Mobile app developer",
+      "country": "Bangladesh",
+      "city": "Rajshahi",
+      "visibility": "Public",
+      "isVerified": false
+    }
+  }
+]
